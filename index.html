@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Grade Calculator</title>
+  <meta name="description" content="Free final grade calculator. Find out what score you need on your final exam to get your desired grade.">
+
+  <!-- CSS STARTS HERE -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+  <!-- CSS ENDS HERE -->
+
+</head>
+<body>
+
+  <!-- HTML STARTS HERE -->
+  <div class="container">
+    <h1>Final Grade Calculator</h1>
+
+    <label>Current Grade (%)</label>
+    <input type="number" id="currentGrade" placeholder="e.g. 82">
+
+    <label>Final Exam Weight (%)</label>
+    <input type="number" id="finalWeight" placeholder="e.g. 40">
+
+    <label>Desired Final Grade (%)</label>
+    <input type="number" id="desiredGrade" placeholder="e.g. 90">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <p id="result"></p>
+  </div>
+
+  <h2>What Is a Final Grade Calculator?</h2>
+  <p>
+    A final grade calculator helps students determine the score they need on their final exam
+    to achieve a desired course grade.
+  </p>
+
+  <h2>How Does It Work?</h2>
+  <p>
+    The calculator uses weighted averages to calculate the minimum score required on your final exam.
+  </p>
+
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Is this calculator accurate?</strong><br>Yes.</p>
+  <p><strong>Can I use this for college?</strong><br>Yes.</p>
+
+  <!-- HTML ENDS HERE -->
+
+  <!-- JAVASCRIPT STARTS HERE -->
+  <script>
+    function calculate() {
+      let current = parseFloat(document.getElementById("currentGrade").value);
+      let weight = parseFloat(document.getElementById("finalWeight").value);
+      let desired = parseFloat(document.getElementById("desiredGrade").value);
+
+      let needed = (desired - (current * (100 - weight) / 100)) / (weight / 100);
+
+      document.getElementById("result").innerText =
+        "You need " + needed.toFixed(2) + "% on your final exam.";
+    }
+  </script>
+  <!-- JAVASCRIPT ENDS HERE -->
+
+</body>
+</html>
